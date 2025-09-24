@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+  <style>
+    .blinking {
+      animation: blink-slow 5s infinite;
+    }
+
+    @keyframes blink-slow {
+
+      0%,
+      49%,
+      100% {
+        opacity: 1;
+      }
+
+      50% {
+        opacity: 0;
+      }
+    }
+  </style>
+
+  <meta charset="UTF-8" />
+  <title>RUET OnTrack</title>
+  <link rel="stylesheet" href="/static/style.css" />
+  <link rel="icon" href="/static/images/bus-icon.png" />
+  <link href="https://fonts.googleapis.com/css2?family=Roboto&display=swap" rel="stylesheet" />
+
+</head>
+
+<body>
+  <header class="header">
+    <div class="header-content">
+      <!-- New image at left corner -->
+      <img src="static/images/ruetontrack.png" alt="RUET On Track Logo" class="left-corner-image" />
+
+      <!-- <img src="https://scontent.fdac14-1.fna.fbcdn.net/v/t39.30808-6/484905106_621358067463666_4578759742492340477_n.jpg?_nc_cat=105&ccb=1-7&_nc_sid=833d8c&_nc_ohc=36fnHveVia0Q7kNvwHvlHm8&_nc_oc=Adlw_pBUN1-cOCyyj4eqbargSP70G50eKRDsI3lMfWvSqE1lky_mLeEQrFLiBOeT_FM&_nc_zt=23&_nc_ht=scontent.fdac14-1.fna&_nc_gid=8-DIU786AhhpL4mBjVnNMw&oh=00_AfPewUX41D2qVM4NCbK1AeN88Apqbj9Oz3sEQMSU8sfulg&oe=685F3E6F"
+        alt="RUET Bus" class="bus-image" /> -->
+
+      <div class="pulse-radar"></div>
+      <div class="typing-text">
+        <h1><span id="typing"></span><span class="cursor">|</span></h1>
+        <p class="live-status"><span id="live-dot" class="blinking">🟢</span> Live updates every 5 seconds</p>
+
+      </div>
+
+      <a href="https://www.ruet.ac.bd/" target="_blank" rel="noopener noreferrer">
+        <img src="https://saif1024bd.wordpress.com/wp-content/uploads/2011/06/ruet-monogram-1545x1850.png"
+          alt="RUET Logo" class="ruet-logo" />
+      </a>
+    </div>
+  </header>
+
+
+
+  <section class="stopages-section">
+    <div id="datetime" class="datetime-display"></div>
+    <h2>📍 Bus Stopages</h2>
+    <div class="stopages-marquee">
+      <div class="stopages-container">
+        <div class="stopage-block color1">তালাইমারি মোড়</div>
+        <div class="stopage-block color2">হাদীর মোড়</div>
+        <div class="stopage-block color3">আলুপট্টি</div>
+        <div class="stopage-block color4">সাহেব বাজার (জিরো পয়েন্ট)</div>
+        <div class="stopage-block color5">সদর হাসপাতাল মোড়</div>
+        <div class="stopage-block color1">ফায়ার সার্ভিস মোড়</div>
+        <div class="stopage-block color2">সিএন্ডবি</div>
+        <div class="stopage-block color3">লক্ষীপুর মোড়</div>
+        <div class="stopage-block color4">বন্ধ গেইট</div>
+        <div class="stopage-block color5">বর্ণালি</div>
+        <div class="stopage-block color1">পানির ট্যাংক</div>
+        <div class="stopage-block color2">রেলগেইট</div>
+        <div class="stopage-block color3">রেলস্টেশন</div>
+        <div class="stopage-block color4">ভদ্রা</div>
+        <div class="stopage-block color5">আদর্শ স্কুল মোড়</div>
+        <div class="stopage-block color1">রুয়েট প্রশাসনিক ভবন</div>
+
+        <!-- Duplicate for smooth infinite scrolling -->
+        <div class="stopage-block color1">তালাইমারি মোড়</div>
+        <div class="stopage-block color2">হাদীর মোড়</div>
+        <div class="stopage-block color3">আলুপট্টি</div>
+        <div class="stopage-block color4">সাহেব বাজার (জিরো পয়েন্ট)</div>
+        <div class="stopage-block color5">সদর হাসপাতাল মোড়</div>
+        <div class="stopage-block color1">ফায়ার সার্ভিস মোড়</div>
+        <div class="stopage-block color2">সিএন্ডবি</div>
+        <div class="stopage-block color3">লক্ষীপুর মোড়</div>
+        <div class="stopage-block color4">বন্ধ গেইট</div>
+        <div class="stopage-block color5">বর্ণালি</div>
+        <div class="stopage-block color1">পানির ট্যাংক</div>
+        <div class="stopage-block color2">রেলগেইট</div>
+        <div class="stopage-block color3">রেলস্টেশন</div>
+        <div class="stopage-block color4">ভদ্রা</div>
+        <div class="stopage-block color5">আদর্শ স্কুল মোড়</div>
+        <div class="stopage-block color1">রুয়েট প্রশাসনিক ভবন</div>
+      </div>
+    </div>
+  </section>
+
+
+
+  <main>
+    <div id="map"></div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-content">
+      <a href="https://www.ruet.ac.bd/section_details/transport-section" target="_blank" title="RUET Transport Section">
+        🚍 Transport Section
+      </a>
+      <span>|</span>
+      <a href="https://www.ruet.ac.bd/page/campus-map" target="_blank" title="RUET Campus Map">
+        🗺️ Campus Map
+      </a>
+      <span>|</span>
+      <a href="https://www.urp.ruet.ac.bd/public/storage/notices/vehicle-section-class-trips.pdf" target="_blank"
+        title="RUET Bus Schedule">
+        📄 Bus Schedule
+      </a>
+    </div>
+  </footer>
+
+
+  <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyDNrdhpO6GBOmjZABMOil1Txe7ws1N69Q8&callback=initMap"
+    async defer></script>
+  <script src="/static/features.js"></script>
+  <script>
+    const text = "Real-Time Bus Tracker<br><span style='font-size: 0.5em;'>.......Heaven's Light is Our Guide.......</span>";
+    let index = 0;
+    let current = "";
+
+    function type() {
+      const typingElement = document.getElementById("typing");
+
+      if (index < text.length) {
+        current += text.charAt(index);
+        typingElement.innerHTML = current;
+        index++;
+        setTimeout(type, 100);
+      }
+    }
+
+    window.onload = type;
+  </script>
+
+</body>
+
+</html>
