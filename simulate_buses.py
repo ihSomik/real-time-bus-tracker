@@ -30,7 +30,7 @@ def get_osrm_path(start, end):
 # Build paths dictionary
 paths = {}
 for bus_id, (start, end) in route_coords.items():
-    path = get_osrm_path(start, end)
+    path = get_osrm_path(start, end) 
     paths[bus_id] = path
     print(f"Bus {bus_id} path: {len(path)} points")
 
